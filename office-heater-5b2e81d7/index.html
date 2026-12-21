@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>사무실 난방 고르기</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --paper:#FAF7F2; --card:#FFFFFF; --ink:#1C2230; --ink2:#3A4252; --muted:#7A808C; --line:#ECE7DE;
+  --red:#D9482B; --red-soft:#FBE9E4; --navy:#1F3A68; --navy-soft:#E8EEF8; --mint:#2E7D5B; --mint-soft:#E5F3EC;
+  --amber:#B7791F; --amber-soft:#FBF1DE; --radius:14px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  font-size:15px;line-height:1.65;letter-spacing:-0.01em;word-break:keep-all;overflow-wrap:anywhere;
+  font-feature-settings:"tnum" 1;}
+a{color:inherit}
+.wrap{max-width:980px;margin:0 auto;padding:28px 20px 140px}
+
+/* header */
+.eyebrow{font-size:12.5px;font-weight:600;letter-spacing:.08em;color:var(--red);text-transform:uppercase}
+h1{font-size:30px;line-height:1.25;letter-spacing:-0.035em;margin:6px 0 10px;font-weight:800}
+.lead{font-size:16px;color:var(--ink2);max-width:640px;margin:0}
+.meta{margin-top:14px;font-size:12.5px;color:var(--muted)}
+.kid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:24px 0 8px}
+.kid div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.kid b{display:block;font-size:13px;color:var(--muted);font-weight:600;margin-bottom:2px}
+.kid span{font-size:14.5px;font-weight:600}
+
+/* key points */
+.points{margin:26px 0 6px;display:grid;grid-template-columns:1.2fr 1fr;gap:12px}
+.point{border-radius:var(--radius);padding:18px 20px}
+.point.main{background:var(--navy);color:#fff}
+.point.main h3{color:#fff}
+.point.sub{background:var(--card);border:1px solid var(--line)}
+.point h3{margin:0 0 6px;font-size:15px;font-weight:700}
+.point p{margin:0;font-size:14px}
+.point.main p{color:#D6DEEC}
+.point .big{font-size:26px;font-weight:800;letter-spacing:-0.03em;color:#fff;margin:2px 0 6px}
+
+/* filters */
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--paper) 92%,transparent);
+  backdrop-filter:saturate(1.2) blur(6px);margin:26px -20px 4px;padding:12px 20px;border-bottom:1px solid var(--line)}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink2);font:inherit;font-size:14px;
+  font-weight:600;padding:8px 14px;border-radius:999px;cursor:pointer;min-height:40px}
+.chip[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+/* sections */
+h2{font-size:20px;letter-spacing:-0.03em;margin:34px 0 4px;font-weight:800}
+.h2sub{color:var(--muted);font-size:13.5px;margin:0 0 14px}
+
+/* cards */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  display:grid;grid-template-columns:112px 1fr;transition:border-color .15s, box-shadow .15s}
+.card.picked{border-color:var(--red);box-shadow:0 0 0 1px var(--red) inset}
+.thumb{background:#F3EFE8;display:flex;align-items:flex-start;justify-content:center;padding:14px 10px}
+.thumb img{width:100%;max-height:140px;object-fit:contain;border-radius:6px;background:#fff}
+.thumb .ph{width:100%;aspect-ratio:3/4;border-radius:8px;display:flex;align-items:center;justify-content:center;
+  font-size:30px;background:#fff;color:var(--muted)}
+.body{padding:14px 16px 14px 14px;min-width:0}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:6px}
+.tag{font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:6px;background:var(--navy-soft);color:var(--navy)}
+.tag.age{background:#F1EFEA;color:var(--ink2)}
+.tag.star{background:var(--red-soft);color:var(--red)}
+.tag.warn{background:var(--amber-soft);color:var(--amber)}
+.name{font-size:16px;font-weight:700;line-height:1.4;letter-spacing:-0.02em;margin:0 0 4px}
+.why{font-size:14px;color:var(--ink2);margin:0 0 8px}
+.ev{font-size:12.5px;color:var(--muted);margin:0 0 8px}
+.ev b{color:var(--ink2);font-weight:600}
+details{margin:0 0 10px}
+summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--navy);list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:" ＋"}
+details[open] summary::after{content:" －"}
+.pc{margin:8px 0 0;padding:0;list-style:none;font-size:13.5px}
+.pc li{padding:5px 0 5px 22px;position:relative;border-top:1px dashed var(--line)}
+.pc li::before{position:absolute;left:0;top:5px;font-weight:700}
+.pc li.p::before{content:"좋";color:var(--mint)}
+.pc li.c::before{content:"단";color:var(--amber)}
+.pc a{color:var(--muted);font-size:12px}
+.buy{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:10px}
+.price{font-size:18px;font-weight:800;letter-spacing:-0.02em;margin-right:auto}
+.price small{font-size:12px;color:var(--muted);font-weight:500;margin-left:4px}
+.store{font-size:12.5px;font-weight:600;text-decoration:none;border:1px solid var(--line);border-radius:8px;padding:6px 9px;
+  min-height:34px;display:inline-flex;align-items:center;background:#fff}
+.store:hover{border-color:var(--ink2)}
+.pick{font:inherit;font-size:13px;font-weight:700;border:0;border-radius:8px;padding:7px 12px;min-height:36px;cursor:pointer;
+  background:var(--ink);color:#fff}
+.card.picked .pick{background:var(--red)}
+.other{font-size:12px;color:var(--muted);margin:6px 0 0}
+
+.excluded{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:6px 18px}
+.excluded li{padding:10px 0;border-top:1px solid var(--line);font-size:14px;list-style:none}
+.excluded li:first-child{border-top:0}
+.excluded ul{margin:0;padding:0}
+.excluded b{font-weight:700}
+.note{font-size:12.5px;color:var(--muted);margin-top:26px;line-height:1.7}
+
+/* basket */
+.basket{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--ink);color:#fff;
+  padding:12px 20px calc(12px + env(safe-area-inset-bottom))}
+.bin{max-width:980px;margin:0 auto;display:flex;align-items:center;gap:16px}
+.btxt{flex:none;font-size:13px;color:#C9CFDA}
+.btxt b{display:block;font-size:20px;color:#fff;letter-spacing:-0.02em}
+.meter{flex:1;height:8px;background:#3A4252;border-radius:99px;overflow:hidden}
+.meter i{display:block;height:100%;background:#F2B84B;border-radius:99px;transition:width .2s}
+.meter.over i{background:var(--red)}
+.left{flex:none;font-size:13px;text-align:right;color:#C9CFDA}
+.left b{color:#fff}
+.reset{font:inherit;font-size:12px;background:transparent;color:#C9CFDA;border:1px solid #4A5263;border-radius:8px;padding:6px 10px;cursor:pointer}
+
+.grid>*,.points>*,.kid>*,.body{min-width:0}
+html,body{overflow-x:hidden}
+@media (max-width:760px){
+  .wrap{padding:22px 16px 140px}
+  .bar{margin:22px -16px 4px;padding:10px 16px}
+  h1{font-size:25px}
+  .kid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .points{grid-template-columns:minmax(0,1fr)}
+  .grid{grid-template-columns:minmax(0,1fr)}
+  .card{grid-template-columns:88px minmax(0,1fr)}
+  .left{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">용석님 사무실 · 전열기구 추천</div>
+  <h1 id="title"></h1>
+  <p class="lead" id="lead"></p>
+  <div class="meta" id="meta"></div>
+
+  <div class="kid" id="kid"></div>
+  <div class="points" id="points"></div>
+
+  <div class="bar"><div class="chips" id="chips"></div></div>
+
+  <div id="sections"></div>
+
+  <h2>이번엔 뺀 것</h2>
+  <p class="h2sub">좋지만 지금은 아닌 이유가 있는 후보</p>
+  <div class="excluded"><ul id="excluded"></ul></div>
+
+  <div class="note" id="note"></div>
+</div>
+
+<div class="basket"><div class="bin">
+  <div class="btxt">담은 것 <span id="cnt">0</span>개<b id="sum">0원</b></div>
+  <div class="meter" id="meter"><i id="fill"></i></div>
+  <div class="left" id="left"></div>
+  <button class="reset" id="reset">추천안으로</button>
+</div></div>
+
+<script id="data" type="application/json">{"title": "전면창 코너 사무실, 내 자리만 따뜻하게", "lead": "천장 3m·양쪽 통유리라 공기는 금방 빠져나가요. 그래서 ① 창가 공간 입구를 먼저 막고 ② 몸을 직접 데우는 카본 히터를 주력으로 두는 조합을 추천해요. 다른 방식·가격대도 후기 근거와 함께 모두 실었어요.", "meta": "2026년 12월 21일 16시 조회 · 쿠팡(직접 조회) · 다나와 · 오늘의집 · 블로그·클리앙 후기 · 외주 에이전트 뮤즈·피클·Dots + 비서 조사 · 구매·결제는 하지 않음 · 가격은 결제 직전 다시 확인", "budget": 0, "kid": [["공간", "12.5평 코너 · 천장 약 3m"], ["창", "양쪽 전면창 · 가림 없음"], ["데울 곳", "앉은 자리 4~5평 · 하루 8시간+"], ["이미 있음", "발열 데스크매트 · 발 온열 패드"]], "points": [{"h": "추천 조합", "big": "약 34만 원", "p": "압축봉 24,700 + 방풍 비닐 79,900 + 신일 카본 CH300C 233,750. 바구니에 미리 담아 뒀어요. 히터를 M3000PM(338,000)으로 바꾸면 디지털 온도조절과 사무실 후기가 더 확실해요."}, {"h": "왜 온풍기보다 카본인가", "p": "클리앙의 천장 2.9m 1인 사무실 사례에서 온풍기는 \"바람 나오는 곳 바로 아래만 따뜻\"했어요. 카본은 공기 대신 몸을 데워서 3m 앞까지 온기가 닿았다는 후기가 있어요. 입구를 막고 나면 온풍기(위닉스)도 좋은 대안이에요."}], "cats": ["창가 막기", "몸을 데움(복사)", "공기를 데움", "저가로 시험", "예약·앱"], "sections": [{"id": "first", "h": "① 먼저: 창가 공간 입구 막기", "sub": "사진 속 움푹 들어간 창가 공간 입구(폭 약 3.5m)를 구멍 없이 막아요. 입구 폭과 턱 아래 높이를 재면 규격이 정해져요."}, {"id": "main", "h": "② 주력: 몸을 직접 데우는 카본·복사 히터", "sub": "높은 천장·통유리에서 가장 효율이 좋은 방식이에요."}, {"id": "air", "h": "③ 대안: 공기를 데우는 온풍기·컨벡터·라디에이터", "sub": "입구를 막은 뒤라면 효과가 올라가요. 앱 예약은 밀(Mill)만 돼요."}, {"id": "small", "h": "④ 작게 시작하기", "sub": "1kW 이하라 전기·콘센트 부담이 적지만, 이 공간에선 \"바로 앞만 따뜻\"할 가능성이 커요."}, {"id": "extra", "h": "⑤ 출근 전 미리 켜기", "sub": "안전 조건을 꼭 같이 보세요."}], "items": [{"id": "rod", "sec": "first", "rec": true, "star": "돈 대비 효과 1순위", "cats": ["창가 막기"], "age": "전기 0W", "emoji": "📏", "name": "쿠웅 힘센 압축봉 32mm (310~360cm)", "img": "https://rczrfrthxmnvyibyavlq.supabase.co/storage/v1/object/public/storefront-img/v2/rep/r-hang.jpg", "price": 24700, "priceNote": "쿠웅샵 무료배송", "why": "창가 공간 양옆 벽 사이에 구멍 없이 끼우는 금속 봉이에요. 여기에 방풍 비닐이나 커튼을 걸어 차가운 유리 쪽 공기를 통째로 가둬요. 히터가 데운 공기가 창으로 새는 걸 막아 줘서, 어떤 히터를 사든 효과가 같이 올라가요.", "ev": "판매자 표기 하중 <b>8kg<\/b>(310~360cm) · 입구 폭이 360cm를 넘으면 360~410cm(5kg) 옵션", "pros": [{"t": "\"거실베란다에 설치했는데 길이가 길어 약할까 걱정했는데 완전 튼튼합니다\"", "s": "https://kuung.co.kr/11680303754"}, {"t": "\"겨울동안만 베란다에 암막 커튼을 설치 하려고 주문했어요. 설치도 간편하고 아주 지지력이 좋아요\"", "s": "https://kuung.co.kr/11680303754"}], "cons": [{"t": "\"거실 분리용으로 구입했어요. 길어서 가운데가 쳐지긴해요.\" — 무거운 커튼보다 가벼운 비닐이 유리", "s": "https://kuung.co.kr/11680303754"}, {"t": "턱 높이에서 입구 폭을 위·가운데·아래 세 번 재서 가장 짧은 값으로 옵션을 고르세요.", "s": "https://kuung.co.kr/guide/wide-window-3m-curtain-rod-no-sag"}], "links": [{"store": "쿠웅샵", "url": "https://kuung.co.kr/11680303754", "price": 24700}, {"store": "오늘의집 (310~360)", "url": "https://store.ohou.se/goods/2607425", "price": 18500}], "other": "오늘의집 18,500원 봉은 350cm에서 버티는 하중이 확인되지 않았어요."}, {"id": "vinyl", "sec": "first", "rec": true, "star": "피클 추천 · 빛은 그대로", "cats": ["창가 막기"], "age": "전기 0W", "emoji": "🪟", "name": "밀스턴 엠보싱 방풍비닐커튼 양문형 XL (350×250cm)", "img": "", "price": 79900, "priceNote": "쿠팡 로켓배송", "why": "투명 비닐이라 전면창 햇빛과 전망은 그대로 두고 냉기만 막아요. 가운데가 자석으로 갈라지는 양문형이라 창가 쪽으로 드나들 수도 있어요.", "ev": "쿠팡 후기 <b>1,600건 이상<\/b>(피클 집계) · 가격 추적 기준 79,900원", "pros": [{"t": "천장 높은 복층 집에 설치 후 \"냉기가 확 사라졌다\"는 후기 (피클 조사)", "s": "https://timing.im/product/ZyboPmE_NKzc2-ESoKx8gur_Yeaipwu1mjjPtiJPzLA"}], "cons": [{"t": "높이 250cm라 턱 아래가 270cm면 바닥에 20cm 틈이 생겨요. 실측 후 맞춤 제작(아래 대안)을 고려하세요.", "s": ""}, {"t": "비닐은 탈 수 있어요. 히터는 커튼에서 제조사 안내 거리(보통 1m) 이상 떨어뜨려 두세요.", "s": "https://m.korea.kr/multi/visualNewsView.do?newsId=148958463"}], "links": [{"store": "가격 추적(쿠팡)", "url": "https://timing.im/product/ZyboPmE_NKzc2-ESoKx8gur_Yeaipwu1mjjPtiJPzLA", "price": 79900}], "other": "맞춤 대안: 고리아 대형 자석 방풍비닐(기본 24,900원~, cm 견적) · 쇼홈 맞춤 자석 방풍비닐(대형 상담)"}, {"id": "curtain", "sec": "first", "rec": false, "cats": ["창가 막기"], "age": "전기 0W", "emoji": "🧵", "name": "리앤룸 아일렛 커튼 210×230cm 2장", "img": "", "price": 44900, "priceNote": "이마트몰", "why": "빛을 가려도 괜찮다면 두꺼운 커튼도 방법이에요. 두 장을 펴면 420cm라 350cm 입구 가운데가 겹쳐요. Dots 추천이에요.", "ev": "Dots 조사 · 방풍 성능은 검증 안 됨", "cons": [{"t": "높이 230cm라 턱 아래가 더 높으면 아래가 떠요. 무게가 압축봉 하중(8kg) 안에 드는지 확인 필요.", "s": ""}], "links": [{"store": "이마트몰", "url": "https://emart.ssg.com/item/itemView.ssg?itemId=1000025857917", "price": 44900}]}, {"id": "bubble", "sec": "first", "rec": false, "cats": ["창가 막기"], "age": "전기 0W", "emoji": "🫧", "name": "다이소 투명 단열 뽁뽁이 / 털실 문풍지", "img": "", "price": 5000, "priceNote": "다이소 1×6m", "why": "유리에 직접 붙이는 보조책이에요. 입구를 막은 뒤에도 유리 쪽이 차갑다면 추가하세요. 보정동(용인보정점)·동탄 다이소에서 바로 살 수 있어요.", "ev": "블로그 기록: 1×3m 3,000원 · 1×6m 5,000원 · 문풍지 1.5m 1,000원(품번 56741)", "pros": [{"t": "\"뽁뽁이를 하기 전보다 확실히 아늑한 게 느껴져서 안쪽창도 마저 붙였는데요.\"", "s": "https://qoqnfms84.tistory.com/371"}], "cons": [{"t": "사무실 통유리는 필름 부착이 관리 규정에 걸릴 수 있어요. 결로도 확인.", "s": ""}], "links": [{"store": "다이소 용인보정점", "url": "https://www.daiso-finder.kr/branch/40752", "price": null}]}, {"id": "m3000", "sec": "main", "rec": false, "star": "사무실 후기 가장 확실", "cats": ["몸을 데움(복사)"], "age": "3,000W", "ageWarn": true, "emoji": "🔥", "name": "신일 원적외선 디지털 카본히터 SEH-M3000PM", "img": "img/323322161.jpg", "price": 338000, "priceNote": "쿠팡 · 다나와 동일", "why": "천장 높고 창 넓은 공간에서는 공기보다 몸을 직접 데우는 쪽이 효율이 좋아요. 이 제품은 넓은 사무실에서 쓴 후기가 가장 분명해요. 디지털 온도조절로 계속 켜 두기에도 편해요.", "ev": "다나와 <b>4.4점 · 91건<\/b> · 쿠팡 128건 · 4단 · 타이머 · 리모컨 · 바퀴", "pros": [{"t": "\"10평 사무실에 쓰고 있는데 아주좋아요. 온도 조절되고 풍량도 조절가능\"", "s": "https://prod.danawa.com/info/?pcode=4574359"}, {"t": "\"열전도율이 좋아 앞쪽 한 3미터 정도까지 따듯한 기운이 느껴졌습니다.\"", "s": "https://prod.danawa.com/info/?pcode=4574359"}], "cons": [{"t": "\"송풍기능이 있어서 6~7만원이 비싼건데.. 바람이 전혀 느껴지지않아요.\"", "s": "https://prod.danawa.com/info/?pcode=4574359"}, {"t": "3kW는 벽 콘센트에 단독으로 꽂아야 해요. 관리실에 회로 용량 확인 권장.", "s": "http://m.fpn119.co.kr/259698"}], "links": [{"store": "쿠팡", "url": "https://www.coupang.com/vp/products/323322161", "price": 338000}, {"store": "다나와", "url": "https://prod.danawa.com/info/?pcode=4574359", "price": 338000}, {"store": "오늘의집", "url": "https://store.ohou.se/goods/3787019", "price": 338000}], "other": "하루 8시간 최대 출력 기준 전기요금 약 3,600원(추정). 온도조절로 꺼졌다 켜지면 더 적어요."}, {"id": "ch300", "sec": "main", "rec": true, "star": "가성비 주력 · 피클 1순위", "cats": ["몸을 데움(복사)"], "age": "3,000W", "ageWarn": true, "emoji": "🔥", "name": "신일 카본히터 업소용 SEH-CH300C", "img": "img/7716898607.jpg", "price": 233750, "priceNote": "다나와 최저(현대Hmall)", "why": "M3000PM과 같은 3kW 카본인데 10만 원 싸요. 램프 3개를 따로 켜서 1kW·2kW·3kW로 쓸 수 있어 처음엔 1~2개만 켜 보면 돼요. 디지털 온도조절·리모컨은 없어요.", "ev": "쿠팡 <b>5점 · 289건<\/b>(5점 94%) · 설명서: 90~200cm 거리에서 가장 효과적 · 타이머 최대 3시간", "pros": [{"t": "\"저 멀리 3m 이상 떨어진 곳에서 스물스물 공기가 데펴지면서 전달되는 느낌\"", "s": "https://m.blog.naver.com/11167/223271554481"}, {"t": "\"히터를 켜고 1분도 안 돼서 공기가 달라지는 게 확 느껴져요\" (가정 주방 후기)", "s": "https://www.coupang.com/vp/products/7716898607"}], "cons": [{"t": "타이머가 최대 3시간 다이얼이라 8시간 쓰려면 연속 모드로 두고 퇴근 때 꺼야 해요.", "s": "https://shinil.co.kr/files/import/pds/manual/1507_1/SEH-CH300C_CT30CB-c7171705.pdf"}, {"t": "쿠팡 상위 후기 대부분이 가정용이라 사무실 후기는 블로그 1건뿐이에요.", "s": ""}], "links": [{"store": "다나와", "url": "https://prod.danawa.com/info/?pcode=28641914", "price": 233750}, {"store": "쿠팡", "url": "https://www.coupang.com/vp/products/7716898607", "price": 239000}, {"store": "설명서", "url": "https://shinil.co.kr/files/import/pds/manual/1507_1/SEH-CH300C_CT30CB-c7171705.pdf", "price": null}], "other": "같은 계열 SEH-CT30CB(타이머형)가 쿠팡에서 129,000원 할인 중이에요. 사양이 같은지 확인되면 더 싼 선택지예요."}, {"id": "ct30", "sec": "main", "rec": false, "star": "할인 중 · 확인 필요", "cats": ["몸을 데움(복사)"], "age": "3,000W", "ageWarn": true, "emoji": "🔥", "name": "신일 카본 전기히터 타이머 대형 SEH-CT30CB", "img": "img/7684640704.jpg", "price": 129000, "priceNote": "쿠팡 55% 할인 표시", "why": "CH300C와 같은 설명서를 쓰는 형제 모델이에요. 지금 쿠팡에서 정가 29만 원이 12.9만 원으로 표시돼요. 싸게 3kW 카본을 써 보기 좋은 후보예요.", "ev": "쿠팡 12/21 조회 · 신일 설명서는 CH300C와 공용", "cons": [{"t": "할인 폭이 커서 판매자·옵션·재고를 결제 직전에 다시 확인하세요. 후기는 아직 못 읽었어요.", "s": ""}], "links": [{"store": "쿠팡", "url": "https://www.coupang.com/vp/products/7684640704", "price": 129000}, {"store": "쿠팡(다른 판매자)", "url": "https://www.coupang.com/vp/products/9871549014", "price": 197000}]}, {"id": "edir", "sec": "main", "rec": false, "star": "피클 추천 · 면별로 켬", "cats": ["몸을 데움(복사)"], "age": "400~2,000W", "emoji": "🟧", "name": "에디르 오방난로 (ED-5CW 계열)", "img": "img/9081693708.jpg", "price": 87900, "priceNote": "쿠팡 · 판매처별 차이 큼", "why": "다섯 면을 따로 켜는 정육면체 난로예요. 혼자일 땐 내 쪽 1~2면(400~800W)만 켜서 전기를 아낄 수 있어요. 기계식 스위치라 스마트 플러그로 켜고 끄기도 쉬워요.", "ev": "판매 페이지 표기 33㎡ · 오늘의집 리뷰 2,512개 · 태엽 타이머 최대 3시간", "pros": [{"t": "\"12평 정도의 공간은 3방향만 가동해도 은은하게 따뜻한 기운이 퍼졌습니다.\" (내돈내산)", "s": "https://extrememanual.net/54038"}, {"t": "\"책상 아래에 두고 사용해보니 발만 따뜻한 게 아니라 종아리와 허벅지까지 온기가 전달되어\" (수수료 고지 후기)", "s": "https://m.blog.naver.com/cielo1225/224109596952"}], "cons": [{"t": "\"상부면에 주전자를 올려서 끓여보니 한번 사용에 블랙 도장이 벗겨지기 시작했다.\"", "s": "https://cancercancle.tistory.com/entry/%EC%97%90%EB%94%94%EB%A5%B4-%EC%98%A4%EB%B0%A9%EB%82%9C%EB%A1%9C"}, {"t": "가격이 49,800원~158,000원으로 판매처마다 달라요. 같은 모델·정품인지 확인 필요.", "s": ""}], "links": [{"store": "쿠팡 A", "url": "https://www.coupang.com/vp/products/9081693708", "price": 87900}, {"store": "쿠팡 B", "url": "https://www.coupang.com/vp/products/9783167335", "price": 49800}, {"store": "오늘의집", "url": "https://store.ohou.se/goods/1634979", "price": 158000}], "other": "비슷한 한일 오방난로 HNB-2KW5는 67,900원(12/8 쿠팡, 뮤즈 조사)."}, {"id": "ch33f", "sec": "main", "rec": false, "cats": ["몸을 데움(복사)"], "age": "1~3kW", "ageWarn": true, "emoji": "🔥", "name": "쿠오레 원적외선 2in1 카본히터 CH-33F", "img": "img/8502132922.jpg", "price": 249000, "priceNote": "쿠팡", "why": "카본 복사열에 온풍팬을 더한 2in1이에요. 1kW·2kW·3kW 세 단계라 출력을 낮춰 쓸 수 있어요.", "ev": "쿠팡 후기 <b>535건<\/b> · 판매 표기 50㎡ · 리모컨 · 다나와 상품평 2건", "cons": [{"t": "사무실이나 넓은 공간에서 쓴 후기 원문은 아직 못 찾았어요.", "s": ""}], "links": [{"store": "쿠팡", "url": "https://www.coupang.com/vp/products/8502132922", "price": 249000}, {"store": "다나와", "url": "https://prod.danawa.com/info?pcode=15600545", "price": 239000}]}, {"id": "fse200", "sec": "air", "rec": false, "star": "사무실 후기 있음", "cats": ["공기를 데움"], "age": "2,250/3,000W", "ageWarn": true, "emoji": "🌬️", "name": "위닉스 업소용 PTC 온풍기 FSE200-KNK", "img": "img/9804900163.jpg", "price": 199060, "priceNote": "다나와 표시가", "why": "창가 입구를 막은 뒤라면 4~5평 공기를 빨리 데우는 온풍기도 좋은 선택이에요. 제조사 권장 6~10평이라 내 자리 구역보다 여유가 있어요.", "ev": "제조사 권장 19.8~33㎡ · 타이머 1·2·4시간 · 리모컨 · 공식몰 219,000원", "pros": [{"t": "\"10평 안되는 사무실에 잠깐 틀어놔도 금방 훈훈해지네요 냄새도 없고 좋아요\"", "s": "https://prod.danawa.com/info/?pcode=15294575"}, {"t": "\"오전에 아주 잠깐 돌리는데도 실내 안의 공기가 따뜻해지니 좋네요.\" (외풍 있는 구축 아파트)", "s": "https://prod.danawa.com/info/?pcode=15294575"}], "cons": [{"t": "약 모드도 2,250W예요. 팬 소음과 건조함이 있어요.", "s": ""}, {"t": "클리앙: 천장 2.9m 1인 사무실에서 온풍기는 \"바람 나오는 곳 바로 아래만 따뜻\"했다는 경험담. 입구를 막지 않으면 효과가 떨어져요.", "s": "https://www.clien.net/service/board/kin/14376982"}], "links": [{"store": "다나와", "url": "https://prod.danawa.com/info/?pcode=15294575", "price": 199060}, {"store": "위닉스 공식", "url": "https://www.winix.com/product/1271", "price": 219000}, {"store": "쿠팡", "url": "https://www.coupang.com/vp/products/9804900163", "price": 237000}]}, {"id": "ffs300", "sec": "air", "rec": false, "star": "뮤즈 추천", "cats": ["공기를 데움"], "age": "3,000W", "ageWarn": true, "emoji": "🌬️", "name": "위닉스 PTC 세라믹 온풍기 FFS300-W3", "img": "", "price": 164060, "priceNote": "쿠팡 (와우 155,850원)", "why": "FSE200보다 싼 위닉스 3kW 온풍기예요. 셋 중 공기를 가장 빨리 데운다는 게 뮤즈 평가예요.", "ev": "쿠팡 표기 사용면적 20㎡ · 정가 219,000원", "pros": [{"t": "\"교실 10평정도 공간 20분정도면 금방 데펴져서 약으로 바꿔놓고 있으면 아주 따뜻합니다.\"", "s": "https://search.shopping.naver.com/catalog/53057514244"}], "cons": [{"t": "팬 소음·건조함, 3kW라 콘센트 단독 사용 필요.", "s": ""}], "links": [{"store": "쿠팡", "url": "https://www.coupang.com/vp/products/7944251287?vendorItemId=91774743558", "price": 164060}]}, {"id": "paseco", "sec": "air", "rec": false, "cats": ["공기를 데움"], "age": "3,000W", "ageWarn": true, "emoji": "🌬️", "name": "파세코 PTC 온풍기 PHH-IP3000W", "img": "img/9195741686.jpg", "price": 130150, "priceNote": "쿠팡", "why": "13만 원대 3kW 온풍기 중 후기가 많은 편이에요.", "ev": "쿠팡 후기 <b>228건<\/b> · 전도안전 · 과열방지 · 타이머", "pros": [{"t": "\"11평 사무실 씁니다. 이 제품 한개로 쓰면 10분내로 일단 냉기는 확실히 없어요.\"", "s": "https://www.coupang.com/vp/products/9195741686"}], "cons": [{"t": "\"바람세기가 강중약으로 조절버튼이 없고 조절이 안되는게 아쉽네요\"", "s": "https://www.coupang.com/vp/products/9195741686"}], "links": [{"store": "쿠팡", "url": "https://www.coupang.com/vp/products/9195741686", "price": 130150}, {"store": "파세코 공식", "url": "https://www.paseco.co.kr/goods/goods_view.php?goodsNo=1000000825", "price": null}]}, {"id": "homeplanet", "sec": "air", "rec": false, "star": "4만 원 시험용", "cats": ["공기를 데움", "저가로 시험"], "age": "1,400/2,000W", "emoji": "💨", "name": "홈플래닛 PTC 타워 온풍기 DQ2133R", "img": "img/6073583477.jpg", "price": 39990, "priceNote": "쿠팡 로켓배송", "why": "싸게 책상 옆에 두고 바로 따뜻한 바람을 쬐는 용도예요. 주력 히터를 산 뒤에도 보조로 쓸 수 있어요.", "ev": "쿠팡 후기 <b>7,289개<\/b> · 좌우회전 · 리모컨 · 타이머 최대 7시간", "pros": [{"t": "\"확실히 공기가 빠르게 따뜻해져서 안방의 차가운 공기를 따뜻하게 금방 바꿔준다.\"", "s": "https://m.blog.naver.com/ssong6604/223678806995"}], "cons": [{"t": "\"외풍이 심한 집에서는 큰 효력이 없다.\"", "s": "https://m.blog.naver.com/ssong6604/223678806995"}], "links": [{"store": "쿠팡", "url": "https://www.coupang.com/vp/products/6073583477", "price": 39990}, {"store": "다나와", "url": "https://prod.danawa.com/info/?pcode=15616271", "price": 39990}]}, {"id": "mill", "sec": "air", "rec": false, "star": "앱 예약 되는 유일한 후보", "cats": ["공기를 데움", "예약·앱"], "age": "1,200/1,500W", "emoji": "📱", "name": "밀(Mill) Wi-Fi 컨벡터 PA1500WIFI4 / PA1200WIFI4", "img": "https://cdn-optimized.imweb.me/upload/S2022101706951052eaba2/9a5bd84b1e507.jpg?w=750", "price": 269900, "priceNote": "공식몰 1,200W 기준", "why": "앱으로 주간 일정을 짜서 출근 전에 미리 켜 두는 기능이 제품 자체에 있는 후보예요. 팬이 없어 조용하고, 창가 쪽 바닥에 두면 올라가는 온기가 창 냉기를 막아 줘요.", "ev": "Wi-Fi 앱 · 주간 스케줄 · 창문 열림 감지 · 전도안전 · 다나와 PA1500WIFI4 294,000원(6평 표기)", "pros": [{"t": "\"와이파이 연결해서 앱으로 설정할 수 있어서 좋습니다. 사무실이 북유럽 느낌으로 변했어요!\"", "s": "https://millkorea.co.kr/shop_view/?idx=211"}], "cons": [{"t": "출력이 1.5kW 이하라 이 공간 단독 난방으로는 느릴 가능성이 커요.", "s": ""}, {"t": "클리앙: 전면창·높은 천장 사무실 컨벡터 사용기 \"가열속도가 느리다… 작은 방에 더 적합\"", "s": "https://www.clien.net/service/board/use/9861728"}], "links": [{"store": "밀코리아", "url": "https://millkorea.co.kr/shop_view/?idx=211", "price": 269900}, {"store": "오늘의집 1500", "url": "https://store.ohou.se/goods/4318181", "price": 298000}]}, {"id": "niko", "sec": "air", "rec": false, "cats": ["공기를 데움"], "age": "2,500W", "emoji": "♨️", "name": "니코 15핀 전기 라디에이터 WH-0515(T)", "img": "img/8550783695.jpg", "price": 85500, "priceNote": "쿠팡", "why": "팬 없이 조용하고 건조하지 않아요. 창가를 막은 뒤 공기를 은은하게 유지하는 용도예요. 타이머가 필요하면 T 모델을 고르세요.", "ev": "쿠팡 12/21 조회 · T(타이머형) 86,900원 · 소비전력 표기 2,500W/2,800W 엇갈림", "pros": [{"t": "\"40년 된 구축 아파트인데 거실이 따뜻해졌다\"", "s": "https://jeckey97.tistory.com/59"}], "cons": [{"t": "예열이 느려 켜자마자 따뜻하진 않아요.", "s": ""}, {"t": "클리앙: 샤오미 라디에이터 사용자 \"보조난방기기는 말 그대로 보조 난방이지 주난방으로 사용은 어렵겠다\"", "s": "https://www.clien.net/service/board/park/12891482"}], "links": [{"store": "쿠팡 (기본)", "url": "https://www.coupang.com/vp/products/8550783695", "price": 85500}, {"store": "쿠팡 (T 타이머)", "url": "https://www.coupang.com/vp/products/8550287544", "price": 86900}]}, {"id": "delonghi", "sec": "air", "rec": false, "cats": ["공기를 데움"], "age": "1,500W", "emoji": "♨️", "name": "드롱기 오일 라디에이터 드래곤4 TRD40615", "img": "img/7598153777.jpg", "price": 105000, "priceNote": "쿠팡", "why": "라디에이터 중 브랜드 신뢰도가 높아요. 중고 매물도 4만 원대로 자주 나와요.", "ev": "판매처 표기 17㎡ · 다나와 92,700원", "pros": [{"t": "\"소음도 적고 따뜻해요~\"", "s": "https://shinsegaemall.ssg.com/item/itemView.ssg?itemId=1000621692955"}], "cons": [{"t": "1.5kW라 이 공간에서는 보조용이에요.", "s": ""}], "links": [{"store": "쿠팡", "url": "https://www.coupang.com/vp/products/7598153777", "price": 105000}, {"store": "다나와", "url": "https://prod.danawa.com/info/?pcode=28364600", "price": 92700}]}, {"id": "cuckoo", "sec": "small", "rec": false, "star": "뮤즈 추천", "cats": ["저가로 시험"], "age": "500/1,000W", "emoji": "🔆", "name": "쿠쿠 카본 히터 회전형 CHT-AEC1000SNWG", "img": "", "price": 67760, "priceNote": "쿠팡 (와우 64,370원)", "why": "앉은 자리 정면만 데우는 작은 카본이에요. 3kW 제품이 부담스러우면 먼저 써 볼 만해요.", "ev": "쿠팡 12/21 · 무료배송", "pros": [{"t": "\"1단으로만으로 사용시에도 충분히 따뜻하고 좋네요.\"", "s": "https://www.coupang.com/vp/products/7648527343?vendorItemId=87828445842"}], "cons": [{"t": "정면 위주라 등 뒤와 방 전체 냉기는 남아요. 상위 상품평에 체험단 후기가 많아요.", "s": ""}], "links": [{"store": "쿠팡", "url": "https://www.coupang.com/vp/products/7648527343?vendorItemId=87828445842", "price": 67760}]}, {"id": "s750", "sec": "small", "rec": false, "star": "Dots 1순위", "cats": ["저가로 시험"], "age": "700W", "emoji": "🔆", "name": "신일 카본 선풍기형 SEH-S750CB", "img": "img/1180173.jpg", "price": 92140, "priceNote": "다나와 최저", "why": "높이·각도를 조절해 몸 쪽으로 열을 보내요. 리모컨·회전·4시간 타이머가 있어요.", "ev": "다나와 <b>4.4점 · 170건<\/b>", "pros": [{"t": "\"일반 전기난로는 닿는 곳만 뜨거운 반면 이놈은 반사식이라 골고루 데펴지네요.\"", "s": "https://prod.danawa.com/info/?pcode=3521578"}], "cons": [{"t": "\"생각했던것보다 공기자체가 따뜻해지지는 않고 바로 앞에서만 따뜻해요\" — 이 공간에서는 출력 부족", "s": "https://prod.danawa.com/info/?pcode=3521578"}], "links": [{"store": "다나와", "url": "https://prod.danawa.com/info/?pcode=3521578", "price": 92140}, {"store": "쿠팡", "url": "https://www.coupang.com/vp/products/1180173", "price": 95000}]}, {"id": "cb1000", "sec": "small", "rec": false, "cats": ["저가로 시험"], "age": "500/1,000W", "emoji": "🔆", "name": "신일 카본 타워 2WAY SEH-CB1000M", "img": "", "price": 118000, "priceNote": "쿠팡 할인 표시", "why": "키가 87cm라 앉은 상체까지 열이 닿고, 눕히면 발밑용으로도 써요. 뮤즈 추천이에요.", "ev": "좌우 30° 회전", "cons": [{"t": "\"2단에서도 1m 안쪽만 확 따뜻하다\"", "s": "https://it1080.tistory.com/101"}], "links": [{"store": "쿠팡", "url": "https://www.coupang.com/vp/products/8334183938", "price": 118000}]}, {"id": "tapo", "sec": "extra", "rec": false, "cats": ["예약·앱"], "age": "16A", "ageWarn": true, "emoji": "🔌", "name": "Tapo P115 스마트 플러그 (16A)", "img": "", "price": 19900, "priceNote": "공식몰", "why": "오방난로처럼 기계식 스위치인 히터에 붙이면 앱으로 켜고 끌 수 있어요. 전력 사용량도 보여 줘요.", "ev": "16A(약 3.5kW) 표기 · 앱 일정 예약 · 전력 측정", "cons": [{"t": "소방당국은 고전력 난방기를 벽 콘센트에 직접 꽂고, 사람이 없을 때 켜 두지 말라고 안내해요. 3kW 히터에 끼워 빈 사무실에서 미리 켜는 건 권하지 않아요. 2kW 이하 + 도착 10~20분 전 정도로만.", "s": "http://m.fpn119.co.kr/259698"}], "links": [{"store": "Tapo 공식", "url": "https://kr.store.tapo.com/products/tapo-p115", "price": 19900}]}], "excluded": [["발밑 패널·전기방석 (에어보나 165W, 신일 SPT-SON15, 듀플렉스, 한일 방석)", "이미 발 온열 패드와 발열 데스크매트가 있어 겹쳐요. 클리앙 후기도 \"다리 활동반경이 줄어든다\"고 해요."], ["신일·넥스코 업소용 하이라이트 4구 (449,000원·298,000원)", "5kW급 매장·창고용이에요. 사무실 콘센트 하나로 쓰기엔 과해요."], ["신일 컨벡터 SEH-CO3000 (94,300원)", "판매자 답변 기준 약 3평, 자료마다 소비전력 표기가 달라요."], ["알리익스프레스 히터 6종 (16,989~69,000원)", "한국 배송비·기간·KC 인증번호를 확인한 후보가 하나도 없어요. 하나는 판매 중단, 하나는 사양 표기 모순. 8시간 켜 둘 전열기라 국내 KC 제품을 권해요."], ["테무", "조건에 맞는 한국 배송 상품을 검증하지 못했어요."], ["네이버 가격비교", "보안 확인(캡차)이 떠서 직접 조회는 못 했어요. 대신 다나와·블로그로 보완했어요."]], "note": "<b>전기요금(추정)<\/b> 하루 8시간 최대 출력 기준 3kW 약 3,600원 · 2kW 약 2,400원 · 1.2kW 약 1,400원 (일반용 갑Ⅰ 저압 겨울 단가, <a href=\"https://www.korea.kr/common/download.do?fileId=198472951&tblKey=GMN\" target=\"_blank\">출처<\/a>). 온도조절로 꺼졌다 켜지면 더 적어요.<br><b>안전<\/b> 3kW 제품은 벽 콘센트에 단독으로, 멀티탭 금지. 220V에서 3kW는 약 13.6A라 같은 회로의 다른 기기와 합쳐지면 차단기가 내려갈 수 있어요. 관리실에 회로 용량을 한 번 확인하세요. 커튼·비닐·종이와는 제조사 안내 거리 이상 떨어뜨리고, 퇴근 때는 꺼 주세요.<br><b>중고<\/b> 보정동 벤하임 오방향 히터 64,000원, 영천동 홈플래닛 컨벡션 30,000원 매물이 보였어요(모델·상태 확인 필요). 드롱기 라디에이터는 전국 4만 원대.<br><b>근거 한계<\/b> 쿠팡 후기는 일부 상품만 읽었어요(대량 조회 후 일시 차단). 빈 칸은 \"효과 없음\"이 아니라 \"검증 후기를 못 찾음\"이에요."}</script>
+<script>
+(function(){
+const D = JSON.parse(document.getElementById('data').textContent);
+const won = n => n.toLocaleString('ko-KR') + '원';
+const $ = id => document.getElementById(id);
+const KEY = 'office-heater-picks-v1';
+$('title').textContent = D.title; $('lead').textContent = D.lead; $('meta').textContent = D.meta;
+$('kid').innerHTML = D.kid.map(k=>`<div><b>${k[0]}</b><span>${k[1]}</span></div>`).join('');
+$('points').innerHTML = D.points.map((p,i)=>`<div class="point ${i?'sub':'main'}"><h3>${p.h}</h3>${p.big?`<div class="big">${p.big}</div>`:''}<p>${p.p}</p></div>`).join('');
+$('excluded').innerHTML = D.excluded.map(e=>`<li><b>${e[0]}</b> — ${e[1]}</li>`).join('');
+$('note').innerHTML = D.note;
+
+const cats = ['전체', ...D.cats];
+let cat = '전체';
+$('chips').innerHTML = cats.map(c=>`<button class="chip" data-c="${c}" aria-pressed="${c===cat}">${c}</button>`).join('');
+$('chips').addEventListener('click', e=>{const b=e.target.closest('.chip'); if(!b) return; cat=b.dataset.c;
+  document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed', x.dataset.c===cat)); render();});
+
+let picks = new Set(JSON.parse(localStorage.getItem(KEY) || 'null') || D.items.filter(i=>i.rec).map(i=>i.id));
+const save = ()=>localStorage.setItem(KEY, JSON.stringify([...picks]));
+
+function card(i){
+  const tags = [
+    ...(i.star?[`<span class="tag star">${i.star}</span>`]:[]),
+    ...i.cats.map(c=>`<span class="tag">${c}</span>`),
+    `<span class="tag ${i.ageWarn?'warn':'age'}">${i.age}</span>`
+  ].join('');
+  const img = i.img ? `<img loading="lazy" src="${i.img}" alt="" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'ph',textContent:'${i.emoji||'🔥'}'}))">`
+                    : `<div class="ph">${i.emoji||'🔥'}</div>`;
+  const pc = [...(i.pros||[]).map(x=>`<li class="p">${x.t}${x.s?` <a href="${x.s}" target="_blank" rel="noopener">출처</a>`:''}</li>`),
+              ...(i.cons||[]).map(x=>`<li class="c">${x.t}${x.s?` <a href="${x.s}" target="_blank" rel="noopener">출처</a>`:''}</li>`)].join('');
+  const stores = i.links.map(l=>`<a class="store" href="${l.url}" target="_blank" rel="noopener">${l.store}${l.price?' '+l.price.toLocaleString('ko-KR'):''}</a>`).join('');
+  return `<article class="card ${picks.has(i.id)?'picked':''}" data-id="${i.id}">
+    <div class="thumb">${img}</div>
+    <div class="body">
+      <div class="tags">${tags}</div>
+      <h3 class="name">${i.name}</h3>
+      <p class="why">${i.why}</p>
+      <p class="ev">${i.ev}</p>
+      ${pc?`<details><summary>후기·장단점</summary><ul class="pc">${pc}</ul></details>`:''}
+      <div class="buy"><div class="price">${i.price?won(i.price):'가격 확인'}${i.priceNote?`<small>${i.priceNote}</small>`:''}</div>
+        <button class="pick" data-id="${i.id}">${picks.has(i.id)?'담음 ✓':'담기'}</button></div>
+      <div class="buy" style="border:0;padding-top:8px">${stores}</div>
+      ${i.other?`<p class="other">${i.other}</p>`:''}
+    </div></article>`;
+}
+function render(){
+  $('sections').innerHTML = D.sections.map(s=>{
+    const list = D.items.filter(i=>i.sec===s.id && (cat==='전체' || i.cats.includes(cat)));
+    if(!list.length) return '';
+    return `<h2>${s.h}</h2><p class="h2sub">${s.sub}</p><div class="grid">${list.map(card).join('')}</div>`;
+  }).join('');
+  const sel = D.items.filter(i=>picks.has(i.id));
+  const sum = sel.reduce((a,i)=>a+i.price,0);
+  $('cnt').textContent = sel.length; $('sum').textContent = won(sum);
+  if(D.budget){$('fill').style.width = Math.min(100, sum/D.budget*100)+'%';}else{$('meter').style.visibility='hidden';}
+  $('meter').classList.toggle('over', sum>D.budget);
+  $('left').innerHTML = !D.budget ? '' : sum>D.budget ? `<b>${won(sum-D.budget)}</b> 초과` : `남은 예산 <b>${won(D.budget-sum)}</b>`;
+}
+document.addEventListener('click', e=>{const b=e.target.closest('.pick'); if(!b) return;
+  const id=b.dataset.id; picks.has(id)?picks.delete(id):picks.add(id); save(); render();});
+$('reset').onclick=()=>{picks=new Set(D.items.filter(i=>i.rec).map(i=>i.id)); save(); render();};
+render();
+})();
+</script>
+</body>
+</html>
